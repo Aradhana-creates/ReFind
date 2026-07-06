@@ -1,21 +1,27 @@
+import { Link } from "react-router-dom";
+
 function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg bg-white shadow-sm px-4">
       <div className="container-fluid">
 
-        <a className="navbar-brand fw-bold fs-2 text-success" href="#">
+        <Link className="navbar-brand fw-bold fs-2 text-success text-decoration-none" to="/">
           📍 ReFind
-        </a>
+        </Link>
 
         <div className="ms-auto">
 
-          <button className="btn btn-outline-success me-2">
-            Login
-          </button>
+          <Link to="/login">
+            <button className="btn btn-outline-success me-2">
+              Login
+            </button>
+          </Link>
 
-          <button className="btn btn-success">
-            Sign Up
-          </button>
+          <Link to="/register">
+            <button className="btn btn-success">
+              Sign Up
+            </button>
+          </Link>
 
         </div>
 

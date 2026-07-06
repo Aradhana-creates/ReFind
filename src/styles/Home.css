@@ -31,3 +31,27 @@ body{
 section{
   padding:70px 0;
 }
+.card{
+    border: none;
+    border-radius: 20px;
+}
+
+.form-control,
+.form-select{
+    height: 50px;
+    border-radius: 10px;
+}
+
+textarea.form-control{
+    height: 120px;
+}
+
+.btn-success{
+    font-size: 18px;
+    border-radius: 12px;
+}
+
+label{
+    font-weight: 600;
+    margin-bottom: 6px;
+}

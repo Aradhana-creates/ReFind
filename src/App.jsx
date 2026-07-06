@@ -1,17 +1,20 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import HowItWorks from "./components/HowItWorks";
-import Stats from "./components/Stats";
-import "./styles/Home.css";
+import { Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import LostItem from "./pages/LostItem";
+import FoundItem from "./pages/FoundItem";
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <Hero />
-      <HowItWorks />
-      <Stats />
-    </>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/lost-item" element={<LostItem />} />
+      <Route path="/found-item" element={<FoundItem />} />
+    </Routes>
   );
 }
 

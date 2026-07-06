@@ -1,48 +1,50 @@
+import { Link } from "react-router-dom";
+
 function Hero() {
   return (
+    <div className="container hero">
+      <div className="row align-items-center">
 
-<div className="container hero">
+        <div className="col-md-6">
 
-<div className="row align-items-center">
+          <h1 className="display-2 fw-bold">
+            Never Lose
+          </h1>
 
-<div className="col-md-6">
+          <h1 className="display-2 fw-bold text-success">
+            What Matters
+          </h1>
 
-<h1 className="display-2 fw-bold">
-Never Lose
-</h1>
+          <p className="lead mt-4">
+            Helping people reconnect with their lost belongings through smart matching technology.
+          </p>
 
-<h1 className="display-2 fw-bold text-success">
-What Matters
-</h1>
+          <Link to="/lost-item">
+            <button className="btn btn-success btn-lg me-3">
+              Report Lost Item
+            </button>
+          </Link>
 
-<p className="lead mt-4">
-Helping people reconnect with their lost belongings through smart matching technology.
-</p>
+          <Link to="/found-item">
+            <button className="btn btn-outline-success btn-lg">
+              Report Found Item
+            </button>
+          </Link>
 
-<button className="btn btn-success btn-lg me-3">
-Report Lost Item
-</button>
+        </div>
 
-<button className="btn btn-outline-success btn-lg">
-Report Found Item
-</button>
+        <div className="col-md-6 text-center">
 
-</div>
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/854/854878.png"
+            alt="Lost and Found"
+            className="hero-image"
+          />
 
-<div className="col-md-6 text-center">
+        </div>
 
-<img
-src="https://cdn-icons-png.flaticon.com/512/854/854878.png"
-alt="Lost and Found"
-className="hero-image"
-/>
-
-</div>
-
-</div>
-
-</div>
-
+      </div>
+    </div>
   );
 }
 
