@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const cors = require("cors"); // <-- Added
 const connectDB = require("./config/db");
 const lostItemRoutes = require("./routes/lostItemRoutes");
 
@@ -10,7 +11,9 @@ const app = express();
 connectDB();
 
 // Middleware
+app.use(cors()); // <-- Added
 app.use(express.json());
+
 app.use((req, res, next) => {
   console.log(req.method, req.url);
   next();
