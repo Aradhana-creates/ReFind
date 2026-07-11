@@ -1,8 +1,9 @@
 function Dashboard() {
   return (
-    <h1 className="text-center mt-5">
-      Dashboard
-    </h1>
+    <div className="container mt-5">
+      <h1>ReFind Dashboard</h1>
+      <p>Welcome to your dashboard.</p>
+    </div>
   );
 }
 

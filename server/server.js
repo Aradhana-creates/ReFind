@@ -1,9 +1,13 @@
 require("dotenv").config();
 
 const express = require("express");
-const cors = require("cors"); // <-- Added
+const cors = require("cors");
+
 const connectDB = require("./config/db");
+
+// Routes
 const lostItemRoutes = require("./routes/lostItemRoutes");
+const foundItemRoutes = require("./routes/foundItemRoutes");
 
 const app = express();
 
@@ -11,9 +15,10 @@ const app = express();
 connectDB();
 
 // Middleware
-app.use(cors()); // <-- Added
+app.use(cors());
 app.use(express.json());
 
+// Request Logger
 app.use((req, res, next) => {
   console.log(req.method, req.url);
   next();
@@ -21,6 +26,7 @@ app.use((req, res, next) => {
 
 // Routes
 app.use("/api/lost", lostItemRoutes);
+app.use("/api/found", foundItemRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

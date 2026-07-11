@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import LostItem from "./pages/LostItem";
 import FoundItem from "./pages/FoundItem";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/lost-item" element={<LostItem />} />
       <Route path="/found-item" element={<FoundItem />} />
+      <Route path="/dashboard" element={<Dashboard />} />
     </Routes>
   );
 }

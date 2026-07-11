@@ -4,176 +4,136 @@ function FoundItem() {
   const [formData, setFormData] = useState({
     itemName: "",
     category: "",
-    color: "",
-    brand: "",
-    location: "",
-    date: "",
-    time: "",
     description: "",
-    phone: "",
-    email: "",
+    location: "",
+    foundDate: "",
+    finderName: "",
+    contactNumber: "",
   });
 
-  function handleChange(e) {
+  const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
-  }
+  };
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
-    console.log(formData);
+    try {
+      const response = await fetch("http://localhost:5000/api/found", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    alert("Found Item Submitted Successfully!");
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("Found Item Submitted Successfully!");
+
+        console.log(data);
+
+        setFormData({
+          itemName: "",
+          category: "",
+          description: "",
+          location: "",
+          foundDate: "",
+          finderName: "",
+          contactNumber: "",
+        });
+      } else {
+        alert(data.message);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Server Error");
+    }
   }
 
   return (
-    <div className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-lg-8">
+    <div className="container mt-5">
+      <h2 className="mb-4">📍 Report Found Item</h2>
 
-          <div className="card shadow-lg p-4 rounded-4">
+      <form onSubmit={handleSubmit}>
 
-            <h2 className="text-primary text-center mb-4">
-              Report Found Item
-            </h2>
+        <input
+          type="text"
+          name="itemName"
+          placeholder="Item Name"
+          className="form-control mb-3"
+          value={formData.itemName}
+          onChange={handleChange}
+          required
+        />
 
-            <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="category"
+          placeholder="Category"
+          className="form-control mb-3"
+          value={formData.category}
+          onChange={handleChange}
+          required
+        />
 
-              <div className="mb-3">
-                <label className="form-label">Item Name</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="itemName"
-                  placeholder="Enter item name"
-                  onChange={handleChange}
-                />
-              </div>
+        <textarea
+          name="description"
+          placeholder="Description"
+          className="form-control mb-3"
+          value={formData.description}
+          onChange={handleChange}
+          required
+        />
 
-              <div className="mb-3">
-                <label className="form-label">Category</label>
+        <input
+          type="text"
+          name="location"
+          placeholder="Location Found"
+          className="form-control mb-3"
+          value={formData.location}
+          onChange={handleChange}
+          required
+        />
 
-                <select
-                  className="form-select"
-                  name="category"
-                  onChange={handleChange}
-                >
-                  <option value="">Select Category</option>
-                  <option>Electronics</option>
-                  <option>Wallet</option>
-                  <option>Bag</option>
-                  <option>Keys</option>
-                  <option>ID Card</option>
-                  <option>Books</option>
-                  <option>Water Bottle</option>
-                  <option>Others</option>
-                </select>
+        <input
+          type="date"
+          name="foundDate"
+          className="form-control mb-3"
+          value={formData.foundDate}
+          onChange={handleChange}
+          required
+        />
 
-              </div>
+        <input
+          type="text"
+          name="finderName"
+          placeholder="Finder Name"
+          className="form-control mb-3"
+          value={formData.finderName}
+          onChange={handleChange}
+          required
+        />
 
-              <div className="mb-3">
-                <label className="form-label">Color</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="color"
-                  placeholder="Enter item color"
-                  onChange={handleChange}
-                />
-              </div>
+        <input
+          type="text"
+          name="contactNumber"
+          placeholder="Contact Number"
+          className="form-control mb-3"
+          value={formData.contactNumber}
+          onChange={handleChange}
+          required
+        />
 
-              <div className="mb-3">
-                <label className="form-label">Brand</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="brand"
-                  placeholder="Example: Samsung, Nike, HP"
-                  onChange={handleChange}
-                />
-              </div>
+        <button type="submit" className="btn btn-primary w-100">
+          Submit Found Item
+        </button>
 
-              <div className="mb-3">
-                <label className="form-label">Found Location</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="location"
-                  placeholder="Where did you find it?"
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div className="row">
-
-                <div className="col-md-6 mb-3">
-                  <label className="form-label">Date Found</label>
-                  <input
-                    type="date"
-                    className="form-control"
-                    name="date"
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div className="col-md-6 mb-3">
-                  <label className="form-label">Time Found</label>
-                  <input
-                    type="time"
-                    className="form-control"
-                    name="time"
-                    onChange={handleChange}
-                  />
-                </div>
-
-              </div>
-
-              <div className="mb-3">
-                <label className="form-label">Description</label>
-                <textarea
-                  className="form-control"
-                  rows="4"
-                  name="description"
-                  placeholder="Describe the found item..."
-                  onChange={handleChange}
-                ></textarea>
-              </div>
-
-              <div className="mb-3">
-                <label className="form-label">Your Phone Number</label>
-                <input
-                  type="tel"
-                  className="form-control"
-                  name="phone"
-                  placeholder="Enter your phone number"
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div className="mb-3">
-                <label className="form-label">Your Email</label>
-                <input
-                  type="email"
-                  className="form-control"
-                  name="email"
-                  placeholder="Enter your email"
-                  onChange={handleChange}
-                />
-              </div>
-
-              <button type="submit" className="btn btn-primary w-100 py-2">
-                Submit Found Item
-              </button>
-
-            </form>
-
-          </div>
-
-        </div>
-      </div>
+      </form>
     </div>
   );
 }
