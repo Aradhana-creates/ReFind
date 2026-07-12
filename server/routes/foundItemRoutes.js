@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
 
-const { createFoundItem } = require("../controllers/foundItemController");
-
-// POST /api/found
-router.post("/", createFoundItem);
+router.get("/", (req, res) => {
+  res.json({
+    message: "GET Found Route Working!",
+  });
+});
 
 module.exports = router;
