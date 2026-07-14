@@ -1,8 +1,72 @@
+import { useEffect, useState } from "react";
+
 function Dashboard() {
+  const [lostCount, setLostCount] = useState(0);
+  const [foundCount, setFoundCount] = useState(0);
+  const [claimCount, setClaimCount] = useState(0);
+
+  // Fetch Lost Items
+  useEffect(() => {
+    fetch("http://localhost:5000/api/lost")
+      .then((res) => res.json())
+      .then((data) => {
+        setLostCount(data.data.length);
+      });
+  }, []);
+
+  // Fetch Found Items
+  useEffect(() => {
+    fetch("http://localhost:5000/api/found")
+      .then((res) => res.json())
+      .then((data) => {
+        setFoundCount(data.data.length);
+      });
+  }, []);
+
+  // Fetch Claims
+  useEffect(() => {
+    fetch("http://localhost:5000/api/claims")
+      .then((res) => res.json())
+      .then((data) => {
+        setClaimCount(data.data.length);
+      });
+  }, []);
+
   return (
     <div className="container mt-5">
-      <h1>ReFind Dashboard</h1>
-      <p>Welcome to your dashboard.</p>
+
+      <h1 className="text-center mb-5">
+        📊 ReFind Dashboard
+      </h1>
+
+      <div className="row">
+
+        <div className="col-md-4 mb-4">
+          <div className="card shadow text-center p-4">
+            <h1>📦</h1>
+            <h4>Lost Items</h4>
+            <h2>{lostCount}</h2>
+          </div>
+        </div>
+
+        <div className="col-md-4 mb-4">
+          <div className="card shadow text-center p-4">
+            <h1>📍</h1>
+            <h4>Found Items</h4>
+            <h2>{foundCount}</h2>
+          </div>
+        </div>
+
+        <div className="col-md-4 mb-4">
+          <div className="card shadow text-center p-4">
+            <h1>🎁</h1>
+            <h4>Claims</h4>
+            <h2>{claimCount}</h2>
+          </div>
+        </div>
+
+      </div>
+
     </div>
   );
 }

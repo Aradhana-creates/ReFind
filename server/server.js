@@ -8,6 +8,7 @@ const connectDB = require("./config/db");
 // Routes
 const lostItemRoutes = require("./routes/lostItemRoutes");
 const foundItemRoutes = require("./routes/foundItemRoutes");
+const claimRoutes = require("./routes/claimRoutes"); // NEW
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use((req, res, next) => {
 // Routes
 app.use("/api/lost", lostItemRoutes);
 app.use("/api/found", foundItemRoutes);
+app.use("/api/claims", claimRoutes); // NEW
 
 // Test Route
 app.get("/", (req, res) => {

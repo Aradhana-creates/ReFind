@@ -12,6 +12,7 @@ import ViewFoundItems from "./pages/ViewFoundItems";
 
 import Dashboard from "./pages/Dashboard";
 import PossibleMatches from "./pages/PossibleMatches";
+import ClaimItem from "./pages/ClaimItem"; // ✅ New Import
 
 function App() {
   return (
@@ -33,6 +34,9 @@ function App() {
 
       {/* Possible Matches */}
       <Route path="/matches" element={<PossibleMatches />} />
+
+      {/* Claim Item */}
+      <Route path="/claim" element={<ClaimItem />} />
 
       {/* Dashboard */}
       <Route path="/dashboard" element={<Dashboard />} />

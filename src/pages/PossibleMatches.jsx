@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function PossibleMatches() {
+  const navigate = useNavigate();
+
   const [lostItems, setLostItems] = useState([]);
   const [foundItems, setFoundItems] = useState([]);
   const [matches, setMatches] = useState([]);
@@ -21,49 +24,48 @@ function PossibleMatches() {
       .catch((err) => console.log(err));
   }, []);
 
-  // Smart Matching Logic
+  // Matching Logic
   useEffect(() => {
     const matchedItems = [];
 
     lostItems.forEach((lost) => {
       foundItems.forEach((found) => {
-        const lostName = (lost.itemName || "").toLowerCase();
-        const foundName = (found.itemName || "").toLowerCase();
+        const lostName = (lost.itemName || "").toLowerCase().trim();
+        const foundName = (found.itemName || "").toLowerCase().trim();
 
-        const lostCategory = (lost.category || "").toLowerCase();
-        const foundCategory = (found.category || "").toLowerCase();
+        const lostCategory = (lost.category || "").toLowerCase().trim();
+        const foundCategory = (found.category || "").toLowerCase().trim();
 
-        const lostLocation = (lost.location || "").toLowerCase();
-        const foundLocation = (found.location || "").toLowerCase();
+        const lostLocation = (lost.location || "").toLowerCase().trim();
+        const foundLocation = (found.location || "").toLowerCase().trim();
 
-        const nameMatch =
+        let score = 0;
+
+        // Name Match
+        if (
           lostName.includes(foundName) ||
-          foundName.includes(lostName);
+          foundName.includes(lostName)
+        ) {
+          score += 40;
+        }
 
-        const categoryMatch = lostCategory === foundCategory;
-        const locationMatch = lostLocation === foundLocation;
+        // Category Match
+        if (lostCategory === foundCategory) {
+          score += 30;
+        }
 
-        if (nameMatch && categoryMatch && locationMatch) {
-          const alreadyExists = matchedItems.some(
-            (match) =>
-              match.lostItem._id === lost._id &&
-              match.foundItem._id === found._id
-          );
+        // Location Match
+        if (lostLocation === foundLocation) {
+          score += 30;
+        }
 
-          if (!alreadyExists) {
-
-            let score = 0;
-
-            if (nameMatch) score += 40;
-            if (categoryMatch) score += 30;
-            if (locationMatch) score += 30;
-
-            matchedItems.push({
-              lostItem: lost,
-              foundItem: found,
-              score,
-            });
-          }
+        // Accept Match if score >= 60%
+        if (score >= 60) {
+          matchedItems.push({
+            lostItem: lost,
+            foundItem: found,
+            score,
+          });
         }
       });
     });
@@ -100,40 +102,55 @@ function PossibleMatches() {
                     🎉 Match Found
                   </h3>
 
-                  <h5 className="text-center text-primary mb-3">
-                    🎯 Match Score: {match.score}%
+                  <h5 className="text-center text-primary">
+                    Match Score: {match.score}%
                   </h5>
+
+                  <div className="progress my-3">
+                    <div
+                      className="progress-bar bg-success"
+                      role="progressbar"
+                      style={{ width: `${match.score}%` }}
+                    >
+                      {match.score}%
+                    </div>
+                  </div>
 
                   <hr />
 
-                  <h4 className="text-primary">📦 Lost Item</h4>
+                  <h5 className="text-primary">📦 Lost Item</h5>
 
                   <p><strong>Name:</strong> {match.lostItem.itemName}</p>
-
                   <p><strong>Category:</strong> {match.lostItem.category}</p>
-
                   <p><strong>Location:</strong> {match.lostItem.location}</p>
-
                   <p><strong>Owner:</strong> {match.lostItem.ownerName}</p>
 
                   <hr />
 
-                  <h4 className="text-success">📍 Found Item</h4>
+                  <h5 className="text-success">📍 Found Item</h5>
 
                   <p><strong>Name:</strong> {match.foundItem.itemName}</p>
-
                   <p><strong>Category:</strong> {match.foundItem.category}</p>
-
                   <p><strong>Location:</strong> {match.foundItem.location}</p>
-
                   <p><strong>Finder:</strong> {match.foundItem.finderName}</p>
-
                   <p><strong>Contact:</strong> {match.foundItem.contactNumber}</p>
 
-                  <button className="btn btn-success w-100 mt-3">
-                    📞 Contact Finder
-                  </button>
+                  <div className="d-grid gap-2 mt-4">
+  <button className="btn btn-success">
+    📞 Contact Finder
+  </button>
 
+  <button
+    className="btn btn-warning"
+    onClick={() =>
+      navigate("/claim", {
+        state: { match },
+      })
+    }
+  >
+    🎁 Claim Item
+  </button>
+</div>
                 </div>
               </div>
             </div>
