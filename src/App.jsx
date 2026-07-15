@@ -12,7 +12,8 @@ import ViewFoundItems from "./pages/ViewFoundItems";
 
 import Dashboard from "./pages/Dashboard";
 import PossibleMatches from "./pages/PossibleMatches";
-import ClaimItem from "./pages/ClaimItem"; // ✅ New Import
+import ClaimItem from "./pages/ClaimItem";
+import Notifications from "./pages/Notifications"; // ✅ New Import
 
 function App() {
   return (
@@ -37,6 +38,9 @@ function App() {
 
       {/* Claim Item */}
       <Route path="/claim" element={<ClaimItem />} />
+
+      {/* Notifications */}
+      <Route path="/notifications" element={<Notifications />} />
 
       {/* Dashboard */}
       <Route path="/dashboard" element={<Dashboard />} />

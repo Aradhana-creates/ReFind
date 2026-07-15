@@ -10,7 +10,7 @@ function LostItems() {
   
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/lost")
+    fetch("http://localhost:5001/api/lost")
       .then((res) => res.json())
       .then((data) => {
         setLostItems(data.data);

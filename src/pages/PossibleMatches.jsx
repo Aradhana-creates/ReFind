@@ -10,7 +10,7 @@ function PossibleMatches() {
 
   // Fetch Lost Items
   useEffect(() => {
-    fetch("http://localhost:5000/api/lost")
+    fetch("http://localhost:5001/api/lost")
       .then((res) => res.json())
       .then((data) => setLostItems(data.data || []))
       .catch((err) => console.log(err));
@@ -18,7 +18,7 @@ function PossibleMatches() {
 
   // Fetch Found Items
   useEffect(() => {
-    fetch("http://localhost:5000/api/found")
+    fetch("http://localhost:5001/api/found")
       .then((res) => res.json())
       .then((data) => setFoundItems(data.data || []))
       .catch((err) => console.log(err));

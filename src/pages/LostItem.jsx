@@ -22,7 +22,7 @@ function LostItem() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:5000/api/lost", {
+      const response = await fetch("http://localhost:5001/api/lost", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

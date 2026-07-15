@@ -4,7 +4,7 @@ function ViewFoundItems() {
   const [foundItems, setFoundItems] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/found")
+    fetch("http://localhost:5001/api/found")
       .then((res) => res.json())
       .then((data) => {
         setFoundItems(data.data);

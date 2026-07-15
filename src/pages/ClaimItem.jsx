@@ -30,7 +30,7 @@ function ClaimItem() {
     };
 
     try {
-      const response = await fetch("http://localhost:5000/api/claims", {
+      const response = await fetch("http://localhost:5001/api/claims", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

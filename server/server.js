@@ -1,3 +1,4 @@
+console.log("THIS IS MY SERVER");
 require("dotenv").config();
 
 const express = require("express");
@@ -8,7 +9,11 @@ const connectDB = require("./config/db");
 // Routes
 const lostItemRoutes = require("./routes/lostItemRoutes");
 const foundItemRoutes = require("./routes/foundItemRoutes");
-const claimRoutes = require("./routes/claimRoutes"); // NEW
+const claimRoutes = require("./routes/claimRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+
+// Check if notification routes are loaded
+console.log("✅ Notification Routes Loaded");
 
 const app = express();
 
@@ -21,23 +26,38 @@ app.use(express.json());
 
 // Request Logger
 app.use((req, res, next) => {
-  console.log(req.method, req.url);
+  console.log(`${req.method} ${req.url}`);
   next();
 });
 
-// Routes
+// API Routes
 app.use("/api/lost", lostItemRoutes);
 app.use("/api/found", foundItemRoutes);
-app.use("/api/claims", claimRoutes); // NEW
+app.use("/api/claims", claimRoutes);
+app.get("/api/notifications/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "Notification API Working!",
+  });
+});
+app.use("/api/notifications", notificationRoutes);
 
-// Test Route
+// Notification Test Route
+app.get("/api/notifications/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "Notification Route Working ✅",
+  });
+});
+
+// Home Route
 app.get("/", (req, res) => {
   res.send("Welcome to ReFind Backend!");
 });
 
-const PORT = process.env.PORT || 5000;
-
 // Start Server
+const PORT = 5001;
+
 app.listen(PORT, () => {
   console.log(`🚀 Server is running on port ${PORT}`);
 });
