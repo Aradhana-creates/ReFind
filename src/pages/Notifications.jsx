@@ -4,7 +4,7 @@ function Notifications() {
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/notifications")
+    fetch("http://localhost:5001/api/notifications")
       .then((res) => res.json())
       .then((data) => setNotifications(data.data))
       .catch((err) => console.log(err));

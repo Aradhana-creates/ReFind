@@ -37,4 +37,16 @@ const notificationSchema = new mongoose.Schema(
   }
 );
 
+// Prevent duplicate notifications
+notificationSchema.index(
+  {
+    ownerName: 1,
+    itemName: 1,
+    foundLocation: 1,
+  },
+  {
+    unique: true,
+  }
+);
+
 module.exports = mongoose.model("Notification", notificationSchema);

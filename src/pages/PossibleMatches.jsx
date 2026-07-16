@@ -61,12 +61,31 @@ function PossibleMatches() {
 
         // Accept Match if score >= 60%
         if (score >= 60) {
-          matchedItems.push({
-            lostItem: lost,
-            foundItem: found,
-            score,
-          });
-        }
+
+  matchedItems.push({
+    lostItem: lost,
+    foundItem: found,
+    score,
+  });
+
+  // Create Notification
+  fetch("http://localhost:5001/api/notifications", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      ownerName: lost.ownerName,
+      itemName: lost.itemName,
+      foundLocation: found.location,
+      message: `${lost.itemName} may have been found at ${found.location}`,
+    }),
+  })
+    .then((res) => res.json())
+    .then((data) => console.log("Notification:", data))
+    .catch((err) => console.log(err));
+
+}
       });
     });
 

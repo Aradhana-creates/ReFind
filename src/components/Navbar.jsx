@@ -1,14 +1,23 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 function Navbar() {
+  const [notificationCount, setNotificationCount] = useState(0);
+
+  useEffect(() => {
+    fetch("http://localhost:5001/api/notifications")
+      .then((res) => res.json())
+      .then((data) => {
+        setNotificationCount(data.count || 0);
+      })
+      .catch((err) => console.log(err));
+  }, []);
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-success shadow">
       <div className="container">
 
-        <Link
-          className="navbar-brand fw-bold fs-3"
-          to="/"
-        >
+        <Link className="navbar-brand fw-bold fs-3" to="/">
           📍 ReFind
         </Link>
 
@@ -21,10 +30,7 @@ function Navbar() {
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div
-          className="collapse navbar-collapse"
-          id="navbarNav"
-        >
+        <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto align-items-center">
 
             <li className="nav-item">
@@ -71,14 +77,14 @@ function Navbar() {
 
             {/* Notification Bell */}
             <li className="nav-item mx-2">
-              <button className="btn btn-warning position-relative">
-                🔔
-                <span
-                  className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                >
-                  3
-                </span>
-              </button>
+              <Link to="/notifications">
+                <button className="btn btn-warning position-relative">
+                  🔔
+                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {notificationCount}
+                  </span>
+                </button>
+              </Link>
             </li>
 
             <li className="nav-item">

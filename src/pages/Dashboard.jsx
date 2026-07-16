@@ -4,6 +4,7 @@ function Dashboard() {
   const [lostCount, setLostCount] = useState(0);
   const [foundCount, setFoundCount] = useState(0);
   const [claimCount, setClaimCount] = useState(0);
+  const [notificationCount, setNotificationCount] = useState(0);
 
   // Fetch Lost Items
   useEffect(() => {
@@ -11,7 +12,8 @@ function Dashboard() {
       .then((res) => res.json())
       .then((data) => {
         setLostCount(data.data.length);
-      });
+      })
+      .catch((err) => console.log(err));
   }, []);
 
   // Fetch Found Items
@@ -20,7 +22,8 @@ function Dashboard() {
       .then((res) => res.json())
       .then((data) => {
         setFoundCount(data.data.length);
-      });
+      })
+      .catch((err) => console.log(err));
   }, []);
 
   // Fetch Claims
@@ -29,7 +32,18 @@ function Dashboard() {
       .then((res) => res.json())
       .then((data) => {
         setClaimCount(data.data.length);
-      });
+      })
+      .catch((err) => console.log(err));
+  }, []);
+
+  // Fetch Notifications
+  useEffect(() => {
+    fetch("http://localhost:5001/api/notifications")
+      .then((res) => res.json())
+      .then((data) => {
+        setNotificationCount(data.data.length);
+      })
+      .catch((err) => console.log(err));
   }, []);
 
   return (
@@ -41,7 +55,8 @@ function Dashboard() {
 
       <div className="row">
 
-        <div className="col-md-4 mb-4">
+        {/* Lost Items */}
+        <div className="col-md-3 mb-4">
           <div className="card shadow text-center p-4">
             <h1>📦</h1>
             <h4>Lost Items</h4>
@@ -49,7 +64,8 @@ function Dashboard() {
           </div>
         </div>
 
-        <div className="col-md-4 mb-4">
+        {/* Found Items */}
+        <div className="col-md-3 mb-4">
           <div className="card shadow text-center p-4">
             <h1>📍</h1>
             <h4>Found Items</h4>
@@ -57,11 +73,21 @@ function Dashboard() {
           </div>
         </div>
 
-        <div className="col-md-4 mb-4">
+        {/* Claims */}
+        <div className="col-md-3 mb-4">
           <div className="card shadow text-center p-4">
             <h1>🎁</h1>
             <h4>Claims</h4>
             <h2>{claimCount}</h2>
+          </div>
+        </div>
+
+        {/* Notifications */}
+        <div className="col-md-3 mb-4">
+          <div className="card shadow text-center p-4">
+            <h1>🔔</h1>
+            <h4>Notifications</h4>
+            <h2>{notificationCount}</h2>
           </div>
         </div>
 
