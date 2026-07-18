@@ -61,31 +61,12 @@ function PossibleMatches() {
 
         // Accept Match if score >= 60%
         if (score >= 60) {
-
-  matchedItems.push({
-    lostItem: lost,
-    foundItem: found,
-    score,
-  });
-
-  // Create Notification
-  fetch("http://localhost:5001/api/notifications", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      ownerName: lost.ownerName,
-      itemName: lost.itemName,
-      foundLocation: found.location,
-      message: `${lost.itemName} may have been found at ${found.location}`,
-    }),
-  })
-    .then((res) => res.json())
-    .then((data) => console.log("Notification:", data))
-    .catch((err) => console.log(err));
-
-}
+          matchedItems.push({
+            lostItem: lost,
+            foundItem: found,
+            score,
+          });
+        }
       });
     });
 
@@ -155,21 +136,22 @@ function PossibleMatches() {
                   <p><strong>Contact:</strong> {match.foundItem.contactNumber}</p>
 
                   <div className="d-grid gap-2 mt-4">
-  <button className="btn btn-success">
-    📞 Contact Finder
-  </button>
+                    <button className="btn btn-success">
+                      📞 Contact Finder
+                    </button>
 
-  <button
-    className="btn btn-warning"
-    onClick={() =>
-      navigate("/claim", {
-        state: { match },
-      })
-    }
-  >
-    🎁 Claim Item
-  </button>
-</div>
+                    <button
+                      className="btn btn-warning"
+                      onClick={() =>
+                        navigate("/claim", {
+                          state: { match },
+                        })
+                      }
+                    >
+                      🎁 Claim Item
+                    </button>
+                  </div>
+
                 </div>
               </div>
             </div>
